@@ -1,0 +1,12 @@
+{
+  "latitude": 8.6753,
+  "longitude": 77.8154,
+  "altitude_m": 0,
+  "lookback_days": 120,
+  "max_cloud_pct": 40,
+  "sample_radius_m": 30,
+  "allow_nearby_water": true,
+  "industrial_radius_m": 10000,
+  "include_live_context": true,
+  "save_history": true
+}

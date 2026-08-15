@@ -1,0 +1,42 @@
+AquaSpectral AI 3.0.2 - UPDATE NOTES
+====================================
+Base: AquaSpectral AI v3.0.1 Startup Fixed
+
+1) LOCATIONS
+- GUI heading changed to "For Demo Values"; no "judge/demo" wording in the Locations UI.
+- Altitude metadata added to all bundled demo-location rows.
+- Loading a demo location now auto-fills latitude, longitude AND altitude.
+- Live-discovered locations are now shown in a visible table (name/type/lat/lon/source).
+- Direct "Select Location Name" dropdown added for fast demos; no manual coordinate typing required.
+- Countries without bundled demo values automatically attempt live location discovery once.
+- Live location discovery now uses retry logic and a second provider fallback (OpenStreetMap/Overpass) if Wikidata is unavailable.
+- Live-discovered locations fetch terrain altitude when loaded if an altitude value was not supplied by the location source.
+
+2) LIVE MONITOR / WATER-PIXEL RELIABILITY
+- Scene selection no longer accepts a scene simply because the center pixel is clear.
+- The scene must provide a usable water-classified sample before it is selected.
+- Smart shoreline recovery checks nearby water samples and can transparently expand the local search up to 180 m when enabled.
+- Nearby samples are read concurrently for faster recovery.
+- New result metadata records requested/effective sampling radius.
+- Selected-target map remains visible even when a satellite quality lookup fails.
+- Sentinel scene tile rendering now tries multiple provider route shapes plus a COG fallback.
+- Stale previous results are cleared before a new analysis, preventing an old map/result from appearing after a failed new target.
+
+3) QUALITY & INDUSTRY
+- Removed the main-table row listing pH/BOD/COD/heavy metals/pathogens as unavailable.
+- Main quality table now shows only four produced satellite indicators:
+  * Suspended sediment / turbidity signal
+  * Chlorophyll / algal activity signal
+  * Surface-water confidence
+  * Water / land separation
+- Industrial context now retries and switches between two Overpass providers.
+- Added a GUI "Retry Industrial Context" button without rerunning satellite analysis.
+- Industrial results show mapped feature count, search radius, feature table, source and check time.
+
+VALIDATION
+- Python compilation: PASS
+- Unit tests: 18 / 18 PASS
+- Added tests for demo altitude, provider fallback and smart nearby-water recovery.
+
+NOTE
+External live provider calls cannot be end-to-end executed inside the file-generation container because outbound DNS is blocked there. The Windows build performs these calls live when run on a PC with internet access.

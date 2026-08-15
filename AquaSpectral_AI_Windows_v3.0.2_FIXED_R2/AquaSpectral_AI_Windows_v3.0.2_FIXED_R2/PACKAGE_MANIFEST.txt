@@ -1,0 +1,23 @@
+AquaSpectral AI 3.0.2 — Updated Fixed Edition
+Build date: 2026-08-15
+Base build: AquaSpectral AI v3.0.1 Startup Fixed
+
+Validation completed in build environment:
+- Python syntax compilation: PASS
+- Unit tests: 18 / 18 PASS
+- Demo altitude metadata tests: PASS
+- Live-location provider fallback tests: PASS
+- Smart nearby-water recovery tests: PASS
+- Existing API / coordinate / spectral / reporting tests: PASS
+
+Build-environment limitation:
+- The container used to generate this ZIP blocks outbound DNS for ordinary Python processes, so live Sentinel/Wikidata/Overpass calls cannot be end-to-end executed here.
+- The updated Windows code now includes retries/fallbacks and exposes provider diagnostics in the GUI.
+- Run CHECK_SYSTEM_V3.bat on the target Windows PC if an external provider is blocked by that network.
+
+Primary launch:
+START_AQUASPECTRAL_V3.bat
+
+Services:
+FastAPI 0.0.0.0:2003
+Streamlit 0.0.0.0:8501

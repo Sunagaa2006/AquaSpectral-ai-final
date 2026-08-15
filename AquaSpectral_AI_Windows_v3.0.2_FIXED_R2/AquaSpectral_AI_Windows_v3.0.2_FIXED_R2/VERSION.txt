@@ -1,0 +1,4 @@
+AquaSpectral AI 3.0.2
+Windows package revision: FIXED R2 / Startup Hotfix
+API port: 2003
+GUI port: 8501

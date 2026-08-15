@@ -1,0 +1,20 @@
+{
+  "turbidity_ntu": {
+    "enabled": false,
+    "index": "ndti",
+    "formula": "linear",
+    "a": 1.0,
+    "b": 0.0,
+    "unit": "NTU",
+    "note": "Disabled by default. Replace a,b using site-specific paired satellite and turbidity-meter observations."
+  },
+  "chlorophyll_a": {
+    "enabled": false,
+    "index": "ndci",
+    "formula": "linear",
+    "a": 1.0,
+    "b": 0.0,
+    "unit": "ug/L",
+    "note": "Disabled by default. Replace a,b using site-specific paired satellite and laboratory chlorophyll-a observations."
+  }
+}

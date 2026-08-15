@@ -1,0 +1,48 @@
+AquaSpectral AI 3.0.2 - STARTUP HOTFIX
+=======================================
+
+This is the same AquaSpectral AI v3.0.2 application code with a hardened Windows launcher.
+
+FIXED
+-----
+1. requirements.txt is now referenced with an absolute project path.
+   The launcher no longer depends on the CMD working directory.
+
+2. The launcher validates these files before setup:
+   - requirements.txt
+   - app.py
+   - api_server.py
+   - _launcher_v3.py
+
+3. If the package is incomplete, setup stops with a clear message instead of:
+   "Could not open requirements file".
+
+4. START_AQUASPECTRAL_V3.bat now performs a CLEAN RESTART.
+   After dependencies/imports are verified, it stops previous AquaSpectral listeners
+   on ports 2003 and 8501 and starts the API + GUI from THIS extracted folder.
+
+5. A healthy older AquaSpectral instance is no longer silently reused.
+
+6. Non-AquaSpectral applications using ports 2003 or 8501 are protected and are not
+   intentionally terminated; the launcher reports the blocking PID instead.
+
+7. RUN_ONLY_V3.bat also performs a fresh restart of this build.
+
+8. STOP_AQUASPECTRAL_V3.bat uses the same process-aware stop logic.
+
+INSTALL / RUN
+-------------
+1. Right-click the ZIP -> Extract All.
+2. Open the COMPLETE extracted AquaSpectral folder.
+3. Double-click START_AQUASPECTRAL_V3.bat.
+4. Keep the CMD window open while AquaSpectral is running.
+
+Do not copy only the BAT file to another folder.
+
+Expected final status:
+  API: READY
+  GUI: READY
+  AQUASPECTRAL IS READY - FRESH V3.0.2 INSTANCE
+
+Local GUI: http://127.0.0.1:8501
+Local API: http://127.0.0.1:2003/docs
